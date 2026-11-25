@@ -41,7 +41,7 @@ Not currently. We offer a single plan, the Family plan, at $20/month.
 3. Check your internet connection
 
 **I'm getting 502 errors**
-Your local service isn't responding on the configured port. Make sure it's running and listening on the correct port.
+Your core, or the app the tunnel serves, isn't responding. Make sure it's running. A tunnel names what it serves (your core or an app), never a port: each machine serves it with its own core or its own copy of the app.
 
 **I didn't get the verification email**
 Check your spam folder. If it's not there, try registering again or contact support.
