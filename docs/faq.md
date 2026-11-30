@@ -11,6 +11,20 @@ Any Mac with Apple Silicon (M1 or later). Mac Mini is the best value for a dedic
 **Is my data private?**
 Yes. Your AI models and data stay on your hardware. We only relay encrypted traffic through our tunnels. We never store or inspect your request/response data.
 
+## Installing
+
+**How do I install Localitas?**
+Run one line in Terminal: `curl -fsSL https://github.com/localitas/localitas-support/releases/latest/download/install.sh | sh`. See [Getting Started](getting-started.md).
+
+**Do I need Homebrew or Python?**
+No. The installer brings everything Localitas needs, including its own Python for the parts that use it, all under `~/.localitas`.
+
+**I installed Localitas with Homebrew. What now?**
+Run the install line. It moves your Mac off Homebrew: it stops and removes the Homebrew formulas and keeps your data and config.
+
+**How do I upgrade?**
+Run `~/.localitas/bin/localitas-core upgrade`. If the new version does not start, it switches back to the old one on its own. `~/.localitas/bin/localitas-core upgrade --rollback` goes back to the previous version.
+
 ## Tunnels
 
 **What happens if my internet goes down?**

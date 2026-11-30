@@ -37,6 +37,16 @@ If the project grows to where we can open-source the core and sustain it through
 
 We hope that makes sense.
 
+## Install
+
+On a Mac with Apple Silicon, open Terminal and run:
+
+```bash
+curl -fsSL https://github.com/localitas/localitas-support/releases/latest/download/install.sh | sh
+```
+
+Then open [http://localhost:8090](http://localhost:8090). See [Getting Started](docs/getting-started.md) for the options, upgrades and removal.
+
 ## Documentation
 
 - [Getting Started](docs/getting-started.md) — First steps with Localitas
