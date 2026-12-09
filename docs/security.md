@@ -65,7 +65,7 @@ What this does not cover: removing a Mac does not change the cluster's secrets. 
 
 ## Security Notices
 
-### Join token announced on the local network (fixed after v0.1.1)
+### Join token announced on the local network (fixed in v0.1.2)
 
 **Affected:** every release up to and including v0.1.1.
 
@@ -80,7 +80,7 @@ What this does not cover: removing a Mac does not change the cluster's secrets. 
 **What changed.** See "Adding a Mac to Your Cluster" above: no token is announced, pairing opens only when you ask, one Mac is admitted per opening, the answer is encrypted to the new Mac, requests from outside your network are refused, and the cluster records and shows which Mac it admitted. The **Regenerate Token** button is replaced by **Add a Mac**.
 
 **What you should do.**
-1. Upgrade every Mac in your cluster: `localitas-core upgrade`.
+1. Upgrade every Mac in your cluster to v0.1.2 or later: `localitas-core upgrade`.
 2. If devices you do not trust were on the same network as your cluster (guests, shared or office Wi-Fi), rotate the third-party API keys kept in your Localitas configuration at their providers.
 3. If you want the cluster's own secrets replaced as well, write to security@localitas.com: a command for that is not available yet.
 
