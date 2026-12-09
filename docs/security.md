@@ -42,14 +42,26 @@ We recommend storing both sets of credentials in a password manager (1Password, 
 
 A new Mac joins your cluster without anything typed or copied between the two machines. This is how that is kept safe:
 
-- **Pairing is closed unless you open it.** Click **Add a Mac** in **Settings › Admin › Cluster Pairing** on any Mac already in the cluster. Pairing then stays open for 10 minutes (`core.cluster.pairing_window`). A brand-new cluster also opens pairing by itself for the first 10 minutes after its first start, so a second Mac can join right after you set up the first.
+- **Pairing is closed unless you open it.** Click **Add a Mac** in **Settings › Admin › Cluster Pairing** on any Mac already in the cluster. Pairing then stays open for 10 minutes (`core.cluster.pairing_window`). Nothing else opens it: not a restart, and not a cluster's first start.
+- **You can install the new Mac before or after you click.** A new Mac that finds your cluster with pairing closed waits. Its installer and the page it serves say so: "click Add a Mac in Settings on a Mac of that cluster". It joins by itself once you click. It never joins anything, and makes no cluster of its own, while it waits; you can choose **Set this Mac up on its own instead** on its page.
 - **One Mac per opening.** The first new Mac that asks is admitted and pairing closes again.
 - **Nothing secret is announced on your network.** The cluster announces over Bonjour (mDNS) only that pairing is open.
 - **Your configuration is not sent in the clear.** The new Mac sends a key it made for the occasion, and the cluster's configuration comes back encrypted to that key.
 - **Only your own network may ask.** A request from an address outside the networks the Mac is directly connected to is refused.
-- **You can see who was admitted.** The pairing panel shows the name and address of the last Mac that was given the configuration.
+- **You can see who was admitted.** The pairing panel, on any Mac of the cluster, shows the name and address of the last Mac that was given the configuration. This record is kept by the Mac leading the cluster and is lost when that Mac restarts.
+- **Macs prove they belong before they are believed.** Every Localitas install announces itself on the local network the same way, so a neighbour's cluster, or any device, can look like one of yours. A Mac of your cluster treats another as a member only after it proves it holds your cluster's secret, without the secret being sent.
 
-What this does not cover: while you have pairing open, another device on the same network could ask before your new Mac does. Open pairing only when you are about to add a Mac, and check the name shown in the panel afterwards.
+What this does not cover:
+
+- While you have pairing open, another device on the same network could ask before your new Mac does, and would be given the configuration. Open pairing only when you are about to add a Mac, and check the name shown in the panel afterwards.
+- A new Mac cannot tell your cluster from a device on your network that pretends to be one with pairing open. Add Macs on a network you trust.
+- Traffic between the Macs of a cluster on your local network is not encrypted yet.
+
+## Removing a Mac from Your Cluster
+
+When an admin removes a Mac, the cluster takes it out and the Mac finds out, whether it was running or is started later. Its page then reads "This Mac was removed from the cluster. To add it again, click Add a Mac in Settings on a Mac of that cluster." It takes the cluster secret, the system API token and the signing keys out of its own configuration file, sets its copy of the cluster's state aside, and waits; one click adds it back.
+
+What this does not cover: removing a Mac does not change the cluster's secrets. A Mac that kept a copy of its configuration (one that was stolen or sold, for example) still holds them. Replacing a cluster's secrets is not available yet; if a Mac left your hands, write to security@localitas.com. Third-party API keys in that Mac's configuration and its databases and files also stay on its disk: rotate those keys at their providers and erase the Mac.
 
 ## Security Notices
 
@@ -65,7 +77,7 @@ What this does not cover: while you have pairing open, another device on the sam
 
 **How we found it.** In a review of our own code. Releases up to v0.1.1 did not record which machine was given the configuration, so a node's logs cannot tell you whether this was used on your network.
 
-**What changed.** See "Adding a Mac to Your Cluster" above: no token is announced, pairing opens only when you ask (or once for a brand-new cluster), one Mac is admitted per opening, the answer is encrypted to the new Mac, requests from outside your network are refused, and the cluster records and shows which Mac it admitted. The **Regenerate Token** button is replaced by **Add a Mac**.
+**What changed.** See "Adding a Mac to Your Cluster" above: no token is announced, pairing opens only when you ask, one Mac is admitted per opening, the answer is encrypted to the new Mac, requests from outside your network are refused, and the cluster records and shows which Mac it admitted. The **Regenerate Token** button is replaced by **Add a Mac**.
 
 **What you should do.**
 1. Upgrade every Mac in your cluster: `localitas-core upgrade`.
