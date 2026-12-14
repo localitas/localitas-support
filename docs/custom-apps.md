@@ -114,7 +114,21 @@ secrets, err := c.VaultGetSecrets(ctx, id) // GET /apps/vault/api/credentials/{i
 
 Your app never names core's address. `client.Default()` (Python and Node `LocalitasClient.default()`) and `client.DefaultCoreURL()` find it the same way in every SDK: `CORE_URL` and `LOCALITAS_API_TOKEN`, which core sets in every container it starts; otherwise the `core.env` core writes each time it serves in its home (`~/.localitas`, or `$LOCALITAS_HOME`), which is how an app launchd runs (`make start`) reaches its machine's core. With neither, the client fails naming `CORE_URL` and the file.
 
-For reactions instead of direct calls, use events. A standalone app can emit events (`POST /apps/automation/api/events`, admin scope) but cannot register listeners: core reads `events.json` only from its built-in apps.
+For reactions instead of direct calls, use events. A standalone app can emit events (`POST /apps/automation/api/events`, admin scope) and list listeners in its `events.json`; core hands an event to an installed app's listener only once an admin's role names it (see [What Apps Can Do on Their Own](app-permissions.md)).
+
+### Background jobs
+
+A job core runs for your app (from `cron.json` or `events.json`) arrives with a token of its own. Send that same token back to core for the job's own calls. Core lets it reach your app's own databases and caches (named `<your app>:<name>`) with no further setup. Anything else needs an admin's role (see [What Apps Can Do on Their Own](app-permissions.md)). The token lasts as long as that run of the job, days included. `client.RunAsync` reports the job finished with it.
+
+### When another app calls yours
+
+When another app's job calls your app through core (`/apps/ext/<your app>/...`) and a role lets it, the request reaches you with a token that names the calling app and its level. It carries no person and does not come from core itself:
+
+- Go: `client.CallerApp(r.Context())` is the calling app's ID, and `client.GetScope` its level. `client.RequireScopeFunc` treats it as it treats a person.
+- Python: `scope.require_scope(header, scope.SCOPE_WRITE)` accepts it, and `scope.caller_app(claims)` is the calling app's ID.
+- Node: `scope.requireScope(header, scope.SCOPE_WRITE)` accepts it, and `scope.callerApp(claims)` is the calling app's ID.
+
+A route only core may call (`client.RequireSystem`) refuses it. The token only tells you who called: core refuses it if you send it back. Call core with your own credentials.
 
 ## Internal vs public apps
 

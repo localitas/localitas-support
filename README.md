@@ -57,6 +57,7 @@ Then open [http://localhost:8090](http://localhost:8090). See [Getting Started](
 - [Billing & Plans](docs/billing.md) — Pricing and subscription management
 - [API Reference](docs/api.md) — REST API for integrations
 - [Security](docs/security.md) — How we protect your data
+- [What Apps Can Do on Their Own](docs/app-permissions.md) — Roles, and sharing your things with Localitas
 - [FAQ](docs/faq.md) — Common questions
 
 ## Support
