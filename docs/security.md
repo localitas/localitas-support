@@ -38,6 +38,10 @@ This is by design. Core is local-first and must work fully offline without any d
 
 We recommend storing both sets of credentials in a password manager (1Password, Bitwarden, etc.).
 
+## Apps' Background Jobs
+
+An app's background job reaches nothing beyond its own data unless an admin's role opens it. Your vault credentials and files also need you to share them with Localitas: an admin alone cannot open them to an app. See [What Apps Can Do on Their Own](app-permissions.md).
+
 ## Adding a Mac to Your Cluster
 
 A new Mac joins your cluster without anything typed or copied between the two machines. This is how that is kept safe:
