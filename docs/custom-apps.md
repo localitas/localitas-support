@@ -118,7 +118,7 @@ For reactions instead of direct calls, use events. A standalone app can emit eve
 
 ### Background jobs
 
-A job core runs for your app (from `cron.json` or `events.json`) arrives with a token of its own. Send that same token back to core for the job's own calls. Core lets it reach your app's own databases and caches (named `<your app>:<name>`) with no further setup. Anything else needs an admin's role (see [What Apps Can Do on Their Own](app-permissions.md)). The token lasts as long as that run of the job, days included. `client.RunAsync` reports the job finished with it.
+A job core runs for your app (from `cron.json` or `events.json`) arrives with a token of its own. Send that same token back to core for the job's own calls: in Go, `client.ForJob(ctx)` inside the work `client.RunAsync` runs, or `client.ForJob(client.JobContext(r))` in a handler that answers at once; in Python `client.for_job(request)`, in Node `client.forJob(req)`. When core refuses a call (`client.IsRefused(err)`, `is_refused`, `isRefused`), stop and log why instead of retrying. Core lets it reach your app's own databases and caches with no further setup: ask for them by their own name (`ledger`), and core shows them as `<your app>:ledger`. They stay your app's if the app is renamed. Anything else needs an admin's role (see [What Apps Can Do on Their Own](app-permissions.md)). The token lasts as long as that run of the job, days included. `client.RunAsync` reports the job finished with it.
 
 ### When another app calls yours
 

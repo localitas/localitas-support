@@ -30,7 +30,7 @@ Each line names one of Localitas's services, or another app:
 | `vault:Bank API` | One password-manager credential, **only if its owner shared it with Localitas** |
 | `files:bob@example.com:/statements` | One folder and everything in it, **only if its owner shared it with Localitas** |
 | `files:localitas:/exports` | A folder that belongs to Localitas itself |
-| `app:antivirus` | Calling another installed app (`app:homebase-*` for several) |
+| `app:antivirus` | Calling another installed app (`app:homebase-*` for several). An app listing the installed apps sees only itself and the apps its roles open. |
 | `users` | The list of people on your Localitas: names and email addresses, nothing else, and never changed |
 | `notify` | Sending a notification to one person or to the admins |
 
