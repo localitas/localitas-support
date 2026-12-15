@@ -120,6 +120,20 @@ For reactions instead of direct calls, use events. A standalone app can emit eve
 
 A job core runs for your app (from `cron.json` or `events.json`) arrives with a token of its own. Send that same token back to core for the job's own calls: in Go, `client.ForJob(ctx)` inside the work `client.RunAsync` runs, or `client.ForJob(client.JobContext(r))` in a handler that answers at once; in Python `client.for_job(request)`, in Node `client.forJob(req)`. When core refuses a call (`client.IsRefused(err)`, `is_refused`, `isRefused`), stop and log why instead of retrying. Core lets it reach your app's own databases and caches with no further setup: ask for them by their own name (`ledger`), and core shows them as `<your app>:ledger`. They stay your app's if the app is renamed. Anything else needs an admin's role (see [What Apps Can Do on Their Own](app-permissions.md)). The token lasts as long as that run of the job, days included. `client.RunAsync` reports the job finished with it.
 
+### Asking for the roles your jobs need
+
+Serve a `roles.json` beside your `cron.json` that says what your jobs need. The admin sees it under **Settings › Admin › Roles › Apps asking for roles** and approves it; nothing is given before. In Go:
+
+```go
+mux.Handle("GET /roles.json", client.RoleSpec{Roles: []client.RoleRequest{{
+    Name: "sync", Description: "Nightly sync of each person's accounts",
+    Level: client.ScopeWrite, ActsForUsers: true,
+    Jobs: []string{"sync*"}, Opens: []string{"users", "notify"},
+}}})
+```
+
+A request has a role's fields except the apps: only your app takes it, as `<your app>-<name>`. It can open `users`, `notify`, `cache:`, `database:` and `app:` entries, never a person's credential or folder (`vault:`, `files:`), which the person shares and the admin names.
+
 ### When another app calls yours
 
 When another app's job calls your app through core (`/apps/ext/<your app>/...`) and a role lets it, the request reaches you with a token that names the calling app and its level. It carries no person and does not come from core itself:

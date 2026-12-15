@@ -19,6 +19,10 @@ An admin manages roles in **Settings › Admin › Roles**. A role has:
 
 Before saving, **What would it match?** shows which installed jobs would take the role.
 
+### When an app asks for a role
+
+An app can say what its jobs need. It shows up under **Apps asking for roles** at the top of the same page, with what it would open and how much. Nothing is given until an admin presses **Approve**, which saves a role for that app alone. If the app later asks for something different, the request is marked **changed**, and the app keeps only what was approved until an admin approves again. An app can never ask for your passwords or your files: only you can share those. From the command line: `localitas roles requests` and `localitas roles approve <app> <name>`.
+
 ## What a role can open
 
 Each line names one of Localitas's services, or another app:
