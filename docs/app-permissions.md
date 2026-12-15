@@ -31,7 +31,7 @@ Each line names one of Localitas's services, or another app:
 |------|-------|
 | `cache:prices-*` | A cache by name or pattern |
 | `database:money:*` | A database by name or pattern |
-| `vault:Bank API` | One password-manager credential, **only if its owner shared it with Localitas** |
+| `vault:Bank API` | One password-manager credential, **only if its owner shared it with Localitas**. At `write`, the app may also save a new secret into it (a sign-in token that changes each time), only if its owner shared it at write. |
 | `files:bob@example.com:/statements` | One folder and everything in it, **only if its owner shared it with Localitas** |
 | `files:localitas:/exports` | A folder that belongs to Localitas itself |
 | `app:antivirus` | Calling another installed app (`app:homebase-*` for several). An app listing the installed apps sees only itself and the apps its roles open. |
