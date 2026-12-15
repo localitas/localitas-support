@@ -114,6 +114,8 @@ secrets, err := c.VaultGetSecrets(ctx, id) // GET /apps/vault/api/credentials/{i
 
 Your app never names core's address. `client.Default()` (Python and Node `LocalitasClient.default()`) and `client.DefaultCoreURL()` find it the same way in every SDK: `CORE_URL` and `LOCALITAS_API_TOKEN`, which core sets in every container it starts; otherwise the `core.env` core writes each time it serves in its home (`~/.localitas`, or `$LOCALITAS_HOME`), which is how an app launchd runs (`make start`) reaches its machine's core. With neither, the client fails naming `CORE_URL` and the file.
 
+The token core gives an app it runs in Docker is the app's own, not the machine's: a new one each time the app starts, and worthless once it stops. With it your app reaches its own databases and caches, and whatever an admin's role opens for it (ask for those in your `roles.json`). An app run by hand on the Mac reads the machine's own token from `core.env`.
+
 For reactions instead of direct calls, use events. A standalone app can emit events (`POST /apps/automation/api/events`, admin scope) and list listeners in its `events.json`; core hands an event to an installed app's listener only once an admin's role names it (see [What Apps Can Do on Their Own](app-permissions.md)).
 
 ### Background jobs
