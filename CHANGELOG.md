@@ -28,6 +28,8 @@ All notable changes to Localitas will be documented in this file.
 - A brand-new cluster no longer opens pairing by itself at its first start: click **Add a Mac** when you add one.
 - Install with one line, no Homebrew: `curl -fsSL https://github.com/localitas/localitas-support/releases/latest/download/install.sh | sh`. A Mac installed with Homebrew moves over when you run it, data and config kept.
 - Upgrade, roll back, manage the services and uninstall with `localitas-core upgrade`, `service` and `uninstall`.
+- **Your own databases in the Data app now enforce the foreign keys you declared in them.** A row that points at a row that is not there is refused, so load the rows a table points at first (customers before their orders). **`ON DELETE CASCADE` now deletes:** deleting a row removes the rows that cascade from it, for good, where before they stayed. If you declared a cascade you do not want, change it before deleting rows. Rows that already pointed at nothing stay as they are.
+- **Chat attachments are kept in your own storage**, in your Files app under `chat/`, so every Mac of your cluster shows them; before, only the Mac that took the upload could.
 - **For app developers:** every record gets an ID that sorts by when it was made, and every table an `id` and a `created_at`; an app's database enforces its foreign keys; and a migration applies whole or not at all. See [Building Custom Apps](docs/custom-apps.md#your-apps-database).
 
 ### Added
