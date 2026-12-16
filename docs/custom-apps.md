@@ -19,6 +19,16 @@ Vibe is the built-in AI app builder. Open it from the Localitas launcher, pick a
 - A Makefile, a launchd plist template and a Dockerfile
 - Tests
 
+## Your app's database
+
+Your app's database lives in Localitas, copied to every machine in your cluster. You change its tables with SQL migration files in your app's `migrations/` folder, named with a timestamp so they run in order (`20260101-120000-000-init.sql`; `localitas migrate new <name>` makes one). Localitas applies the ones it has not applied yet when your app starts.
+
+- **Every table has an `id` and a `created_at`.** Let Localitas fill them, the same on every machine: `id TEXT PRIMARY KEY NOT NULL DEFAULT (gen_ulid())` and `created_at INTEGER NOT NULL DEFAULT (unixepoch())` (Unix seconds). A table keyed by something else keeps its key and adds `id TEXT NOT NULL UNIQUE DEFAULT (gen_ulid())`. To save a row again, use `INSERT ... ON CONFLICT(...) DO UPDATE`, which keeps its `id` and `created_at`; `INSERT OR REPLACE` makes a new row.
+- **Foreign keys are enforced.** A row that points at a missing row is refused, and `ON DELETE CASCADE` deletes what points at a deleted row.
+- **A migration is all or nothing.** A statement whose change is already there (a table that exists, a column already added) is skipped; any other error fails the whole migration, which changes nothing and is tried again at the next start. A migration may also not leave rows pointing at missing rows.
+- **Changing a table's shape** goes the way SQLite describes: create the new table, copy the rows, drop the old one, rename the new one, and make its indexes and triggers again. Migrations run with foreign keys off, so dropping the old table does not delete the rows that point at it.
+- **Full-text search** on a table whose index keeps its text in the table (`USING fts5(..., content=yourtable)`) must remove old text with FTS5's `delete` command in its triggers, or deleted words keep matching.
+
 ## Security: Deploy in Docker
 
 For maximum safety, deploy custom apps inside Docker containers. This ensures your app:
